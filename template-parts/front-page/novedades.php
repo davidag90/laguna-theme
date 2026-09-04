@@ -1,0 +1,50 @@
+<?php
+
+/**
+ * Front page: "Novedades" — latest posts in the Novedades category.
+ *
+ * A card shows a play-icon overlay when its novedad_video_url ACF field
+ * (only present on posts tagged Novedades) is set.
+ *
+ * @package Bootscore
+ */
+
+// Exit if accessed directly
+defined('ABSPATH') || exit;
+
+$ear_novedades_query = new WP_Query(array(
+	'post_type'      => 'post',
+	'category_name'  => 'novedades',
+	'post_status'    => 'publish',
+	'posts_per_page' => 3,
+	'orderby'        => 'date',
+	'order'          => 'DESC',
+	'no_found_rows'  => true,
+));
+
+if ($ear_novedades_query->have_posts()) :
+?>
+	<section class="novedades-section">
+		<div class="container">
+			<h2 class="section-title">Novedades</h2>
+
+			<div class="novedades-grid">
+				<?php
+				while ($ear_novedades_query->have_posts()) :
+					$ear_novedades_query->the_post();
+					$ear_video_url = get_field('novedad_video_url');
+				?>
+					<a href="<?php the_permalink(); ?>" class="novedad-card">
+						<?php the_post_thumbnail('large', array('class' => 'novedad-card-img')); ?>
+						<span class="novedad-card-caption"><?php the_title(); ?></span>
+						<?php if ($ear_video_url) : ?>
+							<span class="novedad-card-play-icon" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+						<?php endif; ?>
+					</a>
+				<?php endwhile; ?>
+			</div>
+		</div>
+	</section>
+<?php
+endif;
+wp_reset_postdata();

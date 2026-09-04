@@ -11,3 +11,20 @@ $light: #F0F7FD;
 $dark: #192E3B;
 $success: #2BB698;
 $danger: #CC2A48;
+
+// Homepage "Acceso Rápido" pill colors. Kept out of $theme-colors so they
+// don't leak into sitewide .btn-*/.bg-*/.text-* Bootstrap utilities.
+$quicklink-colors: (
+  "color-1": #1AA3A3,
+  // Teal
+  "color-2": #F2994A,
+  // Naranja
+  "color-3": #2BB698,
+  // Verde
+  "color-4": #6B8E23,
+  // Oliva
+  "color-5": #297BA3,
+  // Azul
+  "color-6": #E0A62B // Dorado
+,
+);

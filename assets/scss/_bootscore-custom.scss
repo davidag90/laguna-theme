@@ -15,3 +15,342 @@
   height: 40px;
   width: auto;
 }
+
+// ---------------------------------------------------------------------------
+// Front page
+// ---------------------------------------------------------------------------
+
+.section-title {
+  color: $primary;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+// Hero -----------------------------------------------------------------
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 60vh;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 3rem;
+
+  @include media-breakpoint-up(lg) {
+    min-height: 75vh;
+  }
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.hero-bg-image {
+  flex: 1 1 50%;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba($dark, .25) 0%, rgba($dark, .55) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  text-align: center;
+}
+
+.hero-headline {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.75rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+  margin-bottom: 1.5rem;
+
+  @include media-breakpoint-up(lg) {
+    font-size: 2.75rem;
+  }
+}
+
+.hero-search {
+  background: rgba($dark, .55);
+  border-radius: .75rem;
+  padding: 1.25rem;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.hero-search-title {
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.hero-search-form {
+  position: relative;
+  display: flex;
+}
+
+.hero-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  transform: translateY(-50%);
+  color: $secondary;
+}
+
+.hero-search-input {
+  flex: 1 1 auto;
+  border: none;
+  border-radius: 50rem;
+  padding: .75rem 3.5rem .75rem 2.75rem;
+  width: 100%;
+}
+
+.hero-search-submit {
+  position: absolute;
+  top: 50%;
+  right: .35rem;
+  transform: translateY(-50%);
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 50%;
+  background: $primary;
+  color: #fff;
+}
+
+// Quick links ------------------------------------------------------------
+
+.quick-links {
+  background: $light;
+  padding: 2.5rem 0;
+}
+
+.quick-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.quick-link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .5rem .5rem .5rem .5rem;
+  border-radius: 50rem;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform .15s ease-in-out;
+
+  &:hover,
+  &:focus {
+    color: #fff;
+    transform: translateY(-2px);
+  }
+}
+
+.quick-link-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: rgba(#fff, .25);
+}
+
+.quick-link-label {
+  padding-right: .75rem;
+}
+
+@each $key, $color in $quicklink-colors {
+  .quick-link-#{$key} {
+    background-color: $color;
+  }
+}
+
+// Eventos ------------------------------------------------------------------
+
+.eventos-section {
+  padding: 3rem 0;
+}
+
+.eventos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.evento-card {
+  display: block;
+  border-radius: .5rem;
+  overflow: hidden;
+  box-shadow: 0 .25rem .75rem rgba($dark, .15);
+  transition: transform .15s ease-in-out;
+
+  &:hover,
+  &:focus {
+    transform: translateY(-4px);
+  }
+}
+
+.evento-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.eventos-cta-bar {
+  display: block;
+  background: $primary;
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  text-decoration: none;
+  padding: .9rem 1rem;
+  border-radius: .375rem;
+
+  &:hover,
+  &:focus {
+    color: #fff;
+    opacity: .9;
+  }
+}
+
+// Novedades ------------------------------------------------------------------
+
+.novedades-section {
+  padding: 1rem 0 3rem;
+}
+
+.novedades-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem;
+}
+
+.novedad-card {
+  position: relative;
+  display: block;
+  border-radius: .5rem;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 .25rem .75rem rgba($dark, .15);
+}
+
+.novedad-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.novedad-card-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1rem;
+  color: #fff;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: linear-gradient(0deg, rgba($dark, .85) 0%, rgba($dark, 0) 60%);
+}
+
+.novedad-card-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: rgba(#fff, .85);
+  color: $dark;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+// ---------------------------------------------------------------------------
+// Footer
+// ---------------------------------------------------------------------------
+
+.site-footer,
+.site-footer .bootscore-footer-info {
+  background: $dark;
+  color: rgba(#fff, .85);
+}
+
+.site-footer-social {
+  padding: 2.5rem 0 1.5rem;
+  text-align: center;
+}
+
+.site-footer-heading {
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.site-footer-social-icons {
+  margin-bottom: 1rem;
+
+  .wp-block-social-links {
+    justify-content: center;
+  }
+
+  .wp-social-link {
+    background-color: rgba(#fff, .15) !important;
+
+    a,
+    svg {
+      fill: #fff;
+      color: #fff;
+    }
+  }
+}
+
+.site-footer-blurb {
+  color: rgba(#fff, .75);
+  margin-bottom: 0;
+}
+
+.site-footer-columns {
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(#fff, .15);
+}
+
+.site-footer-logo img {
+  height: 4rem;
+  width: auto;
+  margin-bottom: 1rem;
+
+  @include media-breakpoint-up(lg) {
+    margin-bottom: 0;
+  }
+}
+
+.site-footer-contact {
+  p {
+    margin-bottom: .5rem;
+  }
+
+  i {
+    width: 1.25rem;
+    text-align: center;
+    margin-right: .35rem;
+  }
+}
