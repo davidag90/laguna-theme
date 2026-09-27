@@ -35,11 +35,13 @@ if ($ear_novedades_query->have_posts()) :
 					$ear_video_url = get_field('novedad_video_url');
 				?>
 					<a href="<?php the_permalink(); ?>" class="novedad-card">
-						<?php the_post_thumbnail('large', array('class' => 'novedad-card-img')); ?>
+						<span class="novedad-card-img-wrap">
+							<?php the_post_thumbnail('large', array('class' => 'novedad-card-img')); ?>
+							<?php if ($ear_video_url) : ?>
+								<span class="novedad-card-play-icon" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+							<?php endif; ?>
+						</span>
 						<span class="novedad-card-caption"><?php the_title(); ?></span>
-						<?php if ($ear_video_url) : ?>
-							<span class="novedad-card-play-icon" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
-						<?php endif; ?>
 					</a>
 				<?php endwhile; ?>
 			</div>

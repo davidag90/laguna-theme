@@ -3,7 +3,7 @@
 /**
  * Front page: hero banner with headline and search box.
  *
- * Headline and background images are hardcoded for this pass (not yet
+ * Headline and background image are hardcoded for this pass (not yet
  * admin-editable). The search form submits real WordPress search (?s=).
  *
  * @package Bootscore
@@ -14,10 +14,7 @@ defined('ABSPATH') || exit;
 ?>
 
 <section class="hero">
-	<div class="hero-bg">
-		<div class="hero-bg-image hero-bg-image--left" style="background-image:url('<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/img/hero/hero-left.webp'); ?>');"></div>
-		<div class="hero-bg-image hero-bg-image--right" style="background-image:url('<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/img/hero/hero-right.webp'); ?>');"></div>
-	</div>
+	<div class="hero-bg" style="background-image:url('<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/img/hero/hero-bg.webp'); ?>');"></div>
 
 	<div class="hero-overlay"></div>
 
