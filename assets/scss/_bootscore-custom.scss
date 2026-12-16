@@ -273,6 +273,11 @@
   text-transform: uppercase;
 }
 
+.novedades-more-btn {
+  margin-top: 2rem;
+  font-weight: 700;
+}
+
 .novedad-card-play-icon {
   position: absolute;
   top: 50%;
@@ -287,6 +292,208 @@
   align-items: center;
   justify-content: center;
   font-size: 1.25rem;
+}
+
+// ---------------------------------------------------------------------------
+// Noticias page template (page-templates/page-noticias.php)
+// ---------------------------------------------------------------------------
+
+.noticias-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba($dark, .1);
+}
+
+.noticias-title {
+  color: $primary;
+  font-weight: 700;
+}
+
+.noticias-intro {
+  max-width: 48rem;
+  color: rgba($dark, .8);
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Shared pieces ---------------------------------------------------------------
+
+.noticia-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: $light;
+}
+
+.noticia-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .3s ease;
+}
+
+.noticia-img-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: rgba($primary, .4);
+  font-size: 3rem;
+}
+
+.noticia-date {
+  margin-bottom: .5rem;
+  color: $secondary;
+  font-size: .875rem;
+
+  i {
+    margin-right: .25rem;
+  }
+}
+
+.noticia-excerpt {
+  color: rgba($dark, .8);
+}
+
+// Lead story (first post on page 1) -------------------------------------------
+
+.noticia-lead {
+  margin-bottom: 2.5rem;
+  border-radius: .5rem;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 .25rem .75rem rgba($dark, .12);
+
+  .noticia-media {
+    height: 100%;
+
+    @include media-breakpoint-up(lg) {
+      aspect-ratio: auto;
+      min-height: 22rem;
+    }
+  }
+
+  &:hover .noticia-img {
+    transform: scale(1.03);
+  }
+}
+
+.noticia-lead-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding: 1.5rem;
+
+  @include media-breakpoint-up(lg) {
+    justify-content: center;
+    padding: 2rem 2.5rem;
+  }
+}
+
+.noticia-lead-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+
+  @include media-breakpoint-up(lg) {
+    font-size: 1.875rem;
+  }
+
+  a {
+    color: $dark;
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      color: $primary;
+    }
+  }
+}
+
+// Card grid -------------------------------------------------------------------
+
+.noticia-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: .5rem;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 .125rem .5rem rgba($dark, .1);
+  transition: box-shadow .2s ease, transform .2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 .5rem 1.25rem rgba($dark, .15);
+
+    .noticia-img {
+      transform: scale(1.03);
+    }
+  }
+}
+
+.noticia-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.25rem;
+
+  .noticia-excerpt {
+    flex: 1;
+    font-size: .9375rem;
+  }
+}
+
+.noticia-card-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+
+  a {
+    color: $dark;
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      color: $primary;
+    }
+  }
+}
+
+.noticia-read-more {
+  align-self: flex-start;
+  color: $primary;
+  font-weight: 700;
+  text-decoration: none;
+
+  i {
+    margin-left: .25rem;
+    font-size: .875em;
+    transition: transform .2s ease;
+  }
+
+  &:hover,
+  &:focus {
+    text-decoration: underline;
+
+    i {
+      transform: translateX(3px);
+    }
+  }
+}
+
+.noticias-pagination {
+  margin-top: 2.5rem;
+}
+
+.noticias-empty {
+  color: $secondary;
+  text-align: center;
 }
 
 // ---------------------------------------------------------------------------
